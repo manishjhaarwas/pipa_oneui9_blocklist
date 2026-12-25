@@ -20,7 +20,7 @@ jobs:
 
       - name: Commit updated hosts
         run: |
-          if git diff --quiet hosts hosts.sha256; then
+          if [ -z "$(git status --porcelain hosts hosts.sha256)" ]; then
             echo "No changes to commit."
             exit 0
           fi
