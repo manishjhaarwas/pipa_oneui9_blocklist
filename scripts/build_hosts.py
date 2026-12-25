@@ -6,18 +6,18 @@ from pathlib import Path
 
 SOURCES = [
     # Tier 1: Consolidated
-    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/pro.txt",
-    "https://big.oisd.nl/hosts",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt",
+    "https://big.oisd.nl/",
     "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
-    "https://raw.githubusercontent.com/badmojr/1Hosts/master/Pro/hosts.txt",
     # Tier 2: Mobile, OEM Telemetry & Threat Feeds
     "https://adaway.org/hosts.txt",
-    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.samsung.txt",
-    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.xiaomi.txt",
-    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/tif.txt",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists-legacy/main/hosts/native.samsung.txt",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists-legacy/main/hosts/native.xiaomi.txt",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt",
 ]
 
 HOST_LINE_RE = re.compile(r"^(?:0\.0\.0\.0|127\.0\.0\.1)\s+([a-zA-Z0-9.-]+)")
+ADBLOCK_LINE_RE = re.compile(r"^\|\|([a-zA-Z0-9.-]+)\^$")
 IGNORE_DOMAINS = {
     "localhost",
     "localhost.localdomain",
