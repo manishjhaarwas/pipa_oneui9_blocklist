@@ -34,6 +34,7 @@ IGNORE_DOMAINS = {
 }
 MIN_DOMAINS = 50000
 
+
 def load_allowlist(path: Path) -> set[str]:
     if not path.exists():
         return set()
@@ -42,6 +43,7 @@ def load_allowlist(path: Path) -> set[str]:
         for line in path.read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.strip().startswith("#")
     }
+
 
 def main() -> None:
     allowlist = load_allowlist(Path("allowlist.txt"))
@@ -57,17 +59,21 @@ def main() -> None:
             print(f"WARNING: Failed to fetch {url}: {e}", file=sys.stderr)
             continue
 
+        added = 0
         for raw in data.splitlines():
-            line = raw.split("#", 1)[0].strip()
+            line = raw.split("#", 1)[0].split("!", 1)[0].strip()
             if not line:
                 continue
-            m = HOST_LINE_RE.match(line)
+            m = HOST_LINE_RE.match(line) or ADBLOCK_LINE_RE.match(line)
             if not m:
                 continue
             domain = m.group(1).lower().rstrip(".")
-            if domain in IGNORE_DOMAINS or domain in allowlist:
+            if domain in IGNORE_DOMAINS or domain in allowlist or "*" in domain:
                 continue
-            domains.add(domain)
+            if domain not in domains:
+                domains.add(domain)
+                added += 1
+        print(f"  +{added} new domains")
 
     if len(domains) < MIN_DOMAINS:
         print(f"ERROR: Only {len(domains)} domains collected (min {MIN_DOMAINS}). Aborting.", file=sys.stderr)
@@ -87,6 +93,7 @@ def main() -> None:
     digest = hashlib.sha256(out_bytes).hexdigest()
     Path("hosts.sha256").write_text(f"{digest}  hosts\n", encoding="utf-8")
     print(f"Built hosts with {len(domains)} unique domains (sha256: {digest[:12]}...)")
+
 
 if __name__ == "__main__":
     main()
