@@ -1,1 +1,9 @@
-# Add false-positive domains here, one per line
+api-js.datadome.co
+api-sdk.datadome.co
+dd.garena.com
+msdk.qq.com
+ssl.msdk.qq.com
+a.ssl.msdk.qq.com
+img.ssl.msdk.qq.com
+reportwest-midas.codmwest.com
+prod-data-energon.infra-ext.activision.com
